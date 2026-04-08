@@ -1,0 +1,10 @@
+/* The bionic format only activates if the body has this class */
+body.bionic-reading-active span.bionic-char {
+    font-weight: 700 !important;
+    text-shadow: 0 0 0px #000; /* Extra bolding for some thin web-fonts */
+}
+
+/* Ensure no visual breaks when split */
+span.bionic-char {
+    /* Kept intentionally empty to ensure normal layout when disabled */
+}

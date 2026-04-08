@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Bionic Reader (Privacy First)",
+  "version": "1.0",
+  "description": "A privacy-focused Bionic Reading extension. Everything happens locally, zero data sent to external servers.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
