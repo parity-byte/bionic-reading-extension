@@ -1,10 +1,18 @@
-/* The bionic format only activates if the body has this class */
+/*
+  Calm contrast for easier scanning (incl. ADHD / visual stress):
+  - Research does not pick one “best” bionic setting; heavy bold + dim tails
+    reads as distracting typography. Use semibold vs regular + full opacity
+    so contrast comes mostly from weight, not grayed-out halves.
+*/
 body.bionic-reading-active span.bionic-char {
-    font-weight: 700 !important;
-    text-shadow: 0 0 0px #000; /* Extra bolding for some thin web-fonts */
+    font-weight: 600 !important;
 }
 
-/* Ensure no visual breaks when split */
-span.bionic-char {
-    /* Kept intentionally empty to ensure normal layout when disabled */
+body.bionic-reading-active span.bionic-rest {
+    opacity: 0.9;
+    font-weight: 400;
 }
+
+/* No visual effect when extension is disabled */
+span.bionic-char,
+span.bionic-rest {}

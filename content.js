@@ -32,6 +32,15 @@ function disableBionic() {
   stopObserver();
 }
 
+/** Subtle fixation: ~1–3 letters (not ~40% of the word), closer to typical Bionic Reading. */
+function boldLengthForWord(len) {
+  if (len <= 1) return len;
+  if (len === 2) return 1;
+  if (len <= 4) return 2;
+  if (len <= 6) return 2;
+  return Math.min(3, Math.ceil(len * 0.35));
+}
+
 function processDOM(rootNode) {
   const walker = document.createTreeWalker(
     rootNode,
@@ -74,7 +83,7 @@ function bionifyTextNode(textNode) {
       return;
     }
 
-    const boldLength = Math.ceil(word.length * 0.4);
+    const boldLength = boldLengthForWord(word.length);
     if (boldLength > 0 && word.length > 1) {
       hasTransformed = true;
       const bPart = word.substring(0, boldLength);
@@ -83,10 +92,13 @@ function bionifyTextNode(textNode) {
       const span = document.createElement('span');
       span.className = 'bionic-char';
       span.textContent = bPart;
-      
+
       fragment.appendChild(span);
       if (rest.length > 0) {
-        fragment.appendChild(document.createTextNode(rest));
+        const restSpan = document.createElement('span');
+        restSpan.className = 'bionic-rest';
+        restSpan.textContent = rest;
+        fragment.appendChild(restSpan);
       }
     } else {
       if (word.length === 1 && word.match(/[a-zA-Z]/)) {
