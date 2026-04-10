@@ -3,7 +3,14 @@ let isEnabled = false;
 // Ignore structural or input elements
 const IGNORE_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'CODE', 'PRE', 'SVG', 'MATH']);
 
-chrome.storage.local.get(['bionicEnabled'], (result) => {
+chrome.storage.local.get(['bionicEnabled', 'bionicWeight', 'bionicOpacity'], (result) => {
+  if (result.bionicWeight) {
+    document.documentElement.style.setProperty('--bionic-weight', result.bionicWeight);
+  }
+  if (result.bionicOpacity) {
+    document.documentElement.style.setProperty('--bionic-opacity', result.bionicOpacity);
+  }
+
   if (result.bionicEnabled !== false) {
     isEnabled = true;
     enableBionic();
@@ -11,12 +18,21 @@ chrome.storage.local.get(['bionicEnabled'], (result) => {
 });
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
-  if (namespace === 'local' && changes.bionicEnabled) {
-    isEnabled = changes.bionicEnabled.newValue;
-    if (isEnabled) {
-      enableBionic();
-    } else {
-      disableBionic();
+  if (namespace === 'local') {
+    if (changes.bionicWeight) {
+      document.documentElement.style.setProperty('--bionic-weight', changes.bionicWeight.newValue);
+    }
+    if (changes.bionicOpacity) {
+      document.documentElement.style.setProperty('--bionic-opacity', changes.bionicOpacity.newValue);
+    }
+
+    if (changes.bionicEnabled !== undefined) {
+      isEnabled = changes.bionicEnabled.newValue;
+      if (isEnabled) {
+        enableBionic();
+      } else {
+        disableBionic();
+      }
     }
   }
 });

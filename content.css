@@ -5,11 +5,11 @@
     so contrast comes mostly from weight, not grayed-out halves.
 */
 body.bionic-reading-active span.bionic-char {
-    font-weight: 600 !important;
+    font-weight: var(--bionic-weight, 600) !important;
 }
 
 body.bionic-reading-active span.bionic-rest {
-    opacity: 0.9;
+    opacity: var(--bionic-opacity, 0.9);
     font-weight: 400;
 }
 
