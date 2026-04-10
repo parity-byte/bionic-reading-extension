@@ -34,33 +34,32 @@ This extension is **100 % local** — no servers, no telemetry, no accounts, no 
 
 ## Installation
 
-The extension is not yet on the Chrome Web Store, so you load it directly from the source folder in about 30 seconds.
+The extension is installed directly into your browser in under a minute. No coding experience needed!
 
-### Step 1 — Download the source
+### Step 1 — Download the Extension
 
-**Option A — Clone with Git**
-```bash
-git clone https://github.com/parity-byte/bionic-reading-extension.git
-```
+1. Go to the **[Releases](https://github.com/parity-byte/bionic-reading-extension/releases/latest)** page.
+2. Under "Assets", click **`bionic-reading-extension.zip`** to download it.
+3. Once downloaded, **extract/unzip** the folder so you have a regular folder called `bionic-reading-extension` (put it somewhere easy to find, like your Desktop).
 
-**Option B — Download ZIP**
-
-1. Click the green **Code** button at the top of this page
-2. Choose **Download ZIP**
-3. Extract the ZIP to a folder you can find easily (e.g. `Desktop/bionic-reading-extension`)
+*Geeky Alternative: For developers, you can optionally clone `https://github.com/parity-byte/bionic-reading-extension.git`.*
 
 ---
 
-### Step 2 — Load into Chrome (or any Chromium browser)
+### Step 2 — Load into your Browser
 
-1. Open your browser and go to **`chrome://extensions`**
-   *(Edge: `edge://extensions` · Brave: `brave://extensions`)*
-2. Flip the **Developer mode** toggle in the top-right corner to **ON**
-3. Click **Load unpacked**
-4. Select the **`bionic-reading-extension`** folder you downloaded/cloned
-5. The extension icon appears in the toolbar — you're done ✓
+This works natively in any Chromium browser (Chrome, Brave, Edge, Opera, ARC, etc).
 
-> **Tip:** Pin the extension for quick access — click the puzzle-piece icon → pin "Bionic Reader".
+1. Open your browser and navigate to the extensions page:
+   - **Brave**: `brave://extensions`
+   - **Chrome**: `chrome://extensions`
+   - **Edge**: `edge://extensions`
+2. Flip the **Developer mode** switch in the top-right corner to **ON**.
+3. Click the **Load unpacked** button that appears on the top-left.
+4. Select the extracted `bionic-reading-extension` folder.
+5. The extension will load, and you're good to go!
+
+> **Pro Tip:** Click the puzzle-piece 🧩 icon in your browser toolbar and pin "Bionic Reader" to keep the toggle switch quickly accessible.
 
 ---
 
